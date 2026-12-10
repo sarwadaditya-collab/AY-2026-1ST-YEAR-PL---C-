@@ -1,0 +1,48 @@
+//Q.1 Integer & Float
+#include <stdio.h>
+union U { int i; float f; };
+int main() {
+    union U u;
+    u.i = 10;
+    printf("int = %d, float (garbage) = %f\n", u.i, u.f);
+    u.f = 3.14;
+    printf("float = %f, int (garbage) = %d\n", u.f, u.i);
+    return 0;
+}
+
+
+./ Output:int = 10, float (garbage) = 0.000000
+float = 3.140000, int (garbage) = 1078523331
+
+//Q.3 Integers & Characters 
+#include <stdio.h>
+union U { int i; char c; };
+int main() {
+    union U u;
+    u.i = 65;
+    printf("int = %d, char = %c\n", u.i, u.c);   // char reads first byte -> 'A'
+    u.c = 'Z';
+    printf("char = %c, int (changed) = %d\n", u.c, u.i);
+    return 0;
+}
+
+
+./ Output:int = 65, char = A
+char = Z, int (changed) = 90
+
+
+//Q.2 Integers and Strings
+#include <stdio.h>
+#include <string.h>
+union U { int i; char s[20]; };
+int main() {
+    union U u;
+    u.i = 100;
+    printf("int = %d\n", u.i);
+    strcpy(u.s, "Hello");           // overwrites integer's bytes
+    printf("string = %s, int (garbage) = %d\n", u.s, u.i);
+    return 0;
+}
+
+./ Output:int = 100
+string = Hello, int (garbage) = 1819043144
