@@ -1,0 +1,54 @@
+// Q.1 Product details 
+#include <stdio.h>
+struct Product { int id; char name[50]; int qty; };
+int main() {
+    struct Product p;
+    printf("Enter ID Name Quantity: ");
+    scanf("%d %s %d", &p.id, p.name, &p.qty);
+    printf("ID: %d\nName: %s\nQuantity: %d\n", p.id, p.name, p.qty);
+    return 0;
+}
+
+./ Output:Enter ID Name Quantity: 1
+
+Aditya
+sarwad
+ID: 1
+Name: Aditya
+Quantity: 1097789384
+
+
+// Q.2 Electricity Bill
+#include <stdio.h>
+struct Consumer { int num; char name[50]; float units; };
+int main() {
+    struct Consumer c; float rate = 5.0;
+    printf("Enter consumer no, name, units: ");
+    scanf("%d %s %f", &c.num, c.name, &c.units);
+    printf("Consumer: %s\nBill = Rs. %.2f\n", c.name, c.units * rate);
+    return 0;
+}
+
+./ Output:Enter consumer no, name, units: 9763668898
+Aditya Sarwad
+Consumer: Aditya
+Bill = Rs. -0.00
+
+//Q.3 Student Marks(Total of 2 Subjects)
+#include <stdio.h>
+struct Student { int roll; char name[50]; float m1, m2; };
+int main() {
+    struct Student s;
+    printf("Enter roll, name, marks1, marks2: ");
+    scanf("%d %s %f %f", &s.roll, s.name, &s.m1, &s.m2);
+    printf("Roll: %d\nName: %s\nTotal = %.2f\n", s.roll, s.name, s.m1 + s.m2);
+    return 0;
+}
+
+./ Output:Enter roll, name, marks1, marks2: 25
+Aditya
+97
+93
+Roll: 25
+Name: Aditya
+Total = 190.00
